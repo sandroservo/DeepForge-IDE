@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "target": "ES2020",
+    "lib": ["ES2020"],
+    "outDir": "./dist/backend",
+    "rootDir": "./src/backend",
+    "types": ["node"],
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+  "include": ["src/backend/**/*"],
+  "exclude": ["node_modules", "dist", "src/renderer", "src/main", "src/preload"]
+}

@@ -1,0 +1,158 @@
+{
+  "name": "deepforge-ide",
+  "version": "0.1.0",
+  "description": "Uma IDE open-source com agente de programação autônomo e colaborativo",
+  "main": "./dist/main/index.js",
+  "author": "DeepForge IDE Contributors",
+  "license": "MIT",
+  "homepage": "https://deepforge.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deepforge/deepforge-ide.git"
+  },
+  "bugs": {
+    "url": "https://github.com/deepforge/deepforge-ide/issues"
+  },
+  "keywords": [
+    "ide",
+    "editor",
+    "ai",
+    "code-assistant",
+    "electron",
+    "typescript",
+    "react",
+    "ollama",
+    "local-ai"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "vite": "vite",
+    "dev:verbose": "DEBUG=* npm run dev",
+    "dev:debug": "NODE_ENV=development electron --inspect=5858 .",
+    "build": "npm run build:main && npm run build:preload && npm run build:renderer",
+    "build:renderer": "vite build",
+    "build:main": "node scripts/build-main.js",
+    "build:preload": "node scripts/build-preload.js",
+    "build:backend": "tsc -p tsconfig.backend.json",
+    "start": "electron .",
+    "package": "npm run build && electron-builder",
+    "package:win": "npm run build && electron-builder --win",
+    "package:mac": "npm run build && electron-builder --mac",
+    "package:linux": "npm run build && electron-builder --linux",
+    "package:all": "npm run build && electron-builder -mwl",
+    "test": "vitest",
+    "test:unit": "vitest run --dir tests/unit",
+    "test:integration": "vitest run --dir tests/integration",
+    "test:e2e": "playwright test",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest watch",
+    "test:ai": "node scripts/test-ai-connection.js",
+    "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
+    "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
+    "typecheck": "tsc --noEmit",
+    "setup:models": "node scripts/setup-models.js",
+    "config:ai": "node scripts/config-ai.js",
+    "config:workspace": "node scripts/config-workspace.js",
+    "rebuild": "electron-rebuild",
+    "postinstall": "electron-builder install-app-deps",
+    "clean": "rimraf dist build out node_modules/.cache",
+    "prepare": "husky install"
+  },
+  "dependencies": {
+    "@langchain/community": "^1.0.0",
+    "@langchain/core": "^0.1.10",
+    "@monaco-editor/react": "^4.7.0",
+    "chromadb": "^1.7.0",
+    "electron-store": "^8.1.0",
+    "langchain": "^1.0.2",
+    "monaco-editor": "^0.45.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.21.0",
+    "xterm": "^5.3.0",
+    "xterm-addon-fit": "^0.8.0",
+    "zustand": "^4.4.7"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.4.0",
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "@vitest/coverage-v8": "^4.0.6",
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^8.2.2",
+    "electron": "^39.0.0",
+    "electron-builder": "^24.9.1",
+    "esbuild": "^0.25.12",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0",
+    "postcss": "^8.4.32",
+    "prettier": "^3.1.1",
+    "rimraf": "^5.0.5",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.3.3",
+    "vite": "^6.4.1",
+    "vitest": "^4.0.6"
+  },
+  "build": {
+    "appId": "dev.deepforge.ide",
+    "productName": "DeepForge IDE",
+    "copyright": "Copyright © 2024 DeepForge IDE Contributors",
+    "directories": {
+      "output": "out",
+      "buildResources": "resources"
+    },
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "resources/icons/icon.icns"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "resources/icons/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
+      "category": "Development",
+      "icon": "resources/icons"
+    }
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md}": [
+      "prettier --write"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
